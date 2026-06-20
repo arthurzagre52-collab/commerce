@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>CommerceAI</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">
+        <span>🏪</span>
+      </div>
+
+      <div>
+        <h2>CommerceAI</h2>
+        <p>Smart Business</p>
+      </div>
+    </div>
+
+    <nav>
+
+      <a class="nav-btn active" href="#bonjour">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a class="nav-btn" href="#produits">
+        <span>📦</span>
+        <span>Produits</span>
+      </a>
+
+      <a class="nav-btn" href="#ventes">
+        <span>🛒</span>
+        <span>Ventes</span>
+      </a>
+
+      <a class="nav-btn" href="#AI">
+        <span>🤖</span>
+        <span>Assistant IA</span>
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <!-- Contenu -->
+  <main class="content">
+
+    <!-- Header -->
+    <header class="topbar">
+
+      <div>
+        <h1 id="bonjour">Bonjour 👋</h1>
+        <p id="selectedDayLabel">Aujourd'hui</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="add-btn" id="openAddProduct">
+          <span>➕</span>
+          Nouveau produit
+        </button>
+        <button class="import-btn" id="exportBtn">
+          <span>⬇️</span>
+          Exporter
+        </button>
+        <button class="import-btn" id="importBtn">
+          <span>⬆️</span>
+          Importer
+        </button>
+      </div>
+
+      <input id="importFile" type="file" accept="application/json" hidden />
+
+    </header>
+
+    <!-- Cartes -->
+    <section class="stats">
+
+      <div class="card">
+        <div class="card-icon">
+          <span>💰</span>
+        </div>
+
+        <h3>Chiffre d'affaires</h3>
+
+        <h2 id="revenue">
+          0 FCFA
+        </h2>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <span>📈</span>
+        </div>
+
+        <h3>Bénéfice</h3>
+
+        <h2 id="profit">
+          0 FCFA
+        </h2>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <span>📦</span>
+        </div>
+
+        <h3>Produits</h3>
+
+        <h2 id="products-count">
+          0
+        </h2>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <span>⚠️</span>
+        </div>
+
+        <h3>Stock faible</h3>
+
+        <h2 id="low-stock">
+          0
+        </h2>
+      </div>
+
+    </section>
+
+    <!-- Produits -->
+    <section class="panel">
+
+      <div class="panel-header">
+
+        <h2>
+          <span id="produits">📦</span>
+          Produits
+        </h2>
+
+      </div>
+
+      <div class="product-form">
+
+        <input
+          id="name"
+          type="text"
+          placeholder="Nom du produit"
+        />
+
+        <input
+          id="buyPrice"
+          type="number"
+          placeholder="Prix d'achat"
+        />
+
+        <input
+          id="sellPrice"
+          type="number"
+          placeholder="Prix de vente"
+        />
+
+        <input
+          id="quantity"
+          type="number"
+          placeholder="Stock"
+        />
+
+        <button id="addProduct">
+          Ajouter
+        </button>
+
+      </div>
+
+      <div
+        id="products"
+        class="products"
+      >
+
+      </div>
+
+    </section>
+
+    <!-- Vente -->
+    <section class="panel" id="ventes">
+
+      <div class="panel-header">
+
+        <h2>
+          <span>🛒</span>
+          Enregistrer une vente
+        </h2>
+
+      </div>
+
+      <div class="sale-form">
+
+        <select id="saleProduct">
+
+        </select>
+
+        <input
+          id="saleQuantity"
+          type="number"
+          placeholder="Quantité"
+        />
+
+        <button id="sellBtn">
+          Enregistrer
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- Historique -->
+    <section class="panel">
+
+      <div class="panel-header">
+
+        <h2>
+          <span>🕘</span>
+          Historique des ventes
+        </h2>
+
+        <button class="history-btn" id="toggleDailyHistory">
+          Voir les jours précédents
+        </button>
+
+      </div>
+
+      <div
+        id="sales"
+        class="sales"
+      >
+
+      </div>
+
+      <div id="dailyHistory" class="daily-history"></div>
+
+    </section>
+
+    <!-- Assistant -->
+    <section class="panel">
+
+      <div class="panel-header">
+
+        <h2>
+          <span id="AI">🤖</span>
+          Assistant CommerceAI
+        </h2>
+
+      </div>
+
+      <div
+        id="messages"
+        class="messages"
+      >
+
+        <div class="ai-message">
+          Bonjour 👋 Je peux vous dire :
+          combien vous avez vendu,
+          votre bénéfice,
+          ou quels produits sont bientôt
+          en rupture de stock.
+        </div>
+
+      </div>
+
+      <div class="chat-input">
+
+        <input
+          id="question"
+          type="text"
+          placeholder="Posez une question..."
+        />
+
+        <button id="sendBtn">
+          <span>✈️</span>
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

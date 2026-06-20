@@ -1,0 +1,12 @@
+{
+  "name": "commerceai",
+  "version": "1.0.0",
+  "description": "CommerceAI dashboard",
+  "main": "serveur.js",
+  "scripts": {
+    "start": "node serveur.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
